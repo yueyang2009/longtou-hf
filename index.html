@@ -102,6 +102,7 @@ main{position:relative;z-index:2;}
 .contact__sub{font-size:16px;color:var(--muted);margin-bottom:40px;}
 .contact__info{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;color:var(--ink-soft);}
 .footer{padding:24px var(--pad-x);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);}
+#pc{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:0.5;}
 @media(max-width:768px){
   .hero{grid-template-columns:1fr;padding-top:120px;}
   .hero__right{display:none;}
@@ -140,7 +141,8 @@ main{position:relative;z-index:2;}
     </div>
   </div>
   <div class="hero__right">
-    <div style="max-width:380px;padding:40px;border:1px solid var(--line);text-align:center;">
+    <canvas id="pc" aria-hidden="true"></canvas>
+    <div style="position:relative;z-index:2;max-width:380px;padding:40px;border:1px solid var(--line);text-align:center;background:rgba(244,239,230,.75);">
       <div style="font-family:var(--serif-cjk);font-size:42px;font-weight:700;color:var(--accent);">&ldquo;</div>
       <p style="font-family:var(--serif-cjk);font-size:18px;line-height:1.7;">财税合规是企业的底线，<br/>更是价值的起点。</p>
       <div style="font-family:var(--serif-cjk);font-size:42px;font-weight:700;color:var(--accent);">&rdquo;</div>
@@ -219,5 +221,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener
 var observer=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){en.target.style.opacity="1";en.target.style.transform="translateY(0)";}});},{threshold:0.1});
 document.querySelectorAll(".service-card,.member-card").forEach(function(el){el.style.opacity="0";el.style.transform="translateY(30px)";el.style.transition="opacity .6s var(--ease),transform .6s var(--ease)";observer.observe(el);});
 </script>
-</body>
+<script>
+(function(){var c=document.getElementById("pc");if(!c)return;var x=c.getContext("2d");var ps=[],W,H,mo={x:null,y:null},ac=[27,58,92],N=80;function rs(){var r=c.parentElement.getBoundingClientRect();W=r.width;H=r.height;var d=devicePixelRatio||1;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);}function init(){rs();ps=[];for(var i=0;i<N;i++){ps.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,r:1.2+Math.random()*1.8});}}function an(){x.clearRect(0,0,W,H);for(var i=0;i<ps.length;i++){var a=ps[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;x.beginPath();x.arc(a.x,a.y,a.r,0,Math.PI*2);x.fillStyle="rgba("+ac.join(",")+",0.3)";x.fill();for(var j=i+1;j<ps.length;j++){var b=ps[j],dx=a.x-b.x,dy=a.y-b.y,dd=Math.sqrt(dx*dx+dy*dy);if(dd<140){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.strokeStyle="rgba("+ac.join(",")+","+(0.06*(1-dd/140))+")";x.lineWidth=0.5;x.stroke();}}if(mo.x!==null){var dx=a.x-mo.x,dy=a.y-mo.y,dd=Math.sqrt(dx*dx+dy*dy);if(dd<150){x.beginPath();x.moveTo(a.x,a.y);x.lineTo(mo.x,mo.y);x.strokeStyle="rgba("+ac.join(",")+","+(0.12*(1-dd/150))+")";x.lineWidth=1;x.stroke();}}}requestAnimationFrame(an);}var hr=document.querySelector(".hero__right");if(hr){hr.addEventListener("mousemove",function(e){var r=c.getBoundingClientRect();mo.x=(e.clientX-r.left)*W/r.width;mo.y=(e.clientY-r.top)*H/r.height;});hr.addEventListener("mouseleave",function(){mo.x=null;});}window.addEventListener("resize",function(){rs();init();});init();an();})();</script><script>
+(function(){</body>
 </html>
